@@ -124,12 +124,20 @@
         {"@type": "City", "name": "Екатеринбург"}
       ],
       "serviceType": ["Семейное право", "Алименты", "Развод", "Раздел имущества", "Трудовые споры", "Защита прав потребителей"],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "10:00",
-        "closes": "18:00"
-      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "15:00"
+        }
+      ],
       "paymentAccepted": ["Наличные", "Банковский перевод", "СБП", "ЮKassa"],
       "currenciesAccepted": "RUB"
     }

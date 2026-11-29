@@ -209,12 +209,20 @@
     {"@type": "City", "name": "Екатеринбург"}
   ],
   "serviceType": ["Семейное право", "Алименты", "Развод", "Раздел имущества", "Семейные споры", "Трудовые споры", "Защита прав потребителей", "Составление документов"],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "10:00",
-    "closes": "18:00"
-  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "11:00",
+      "closes": "15:00"
+    }
+  ],
   "paymentAccepted": ["Наличные", "Банковский перевод", "СБП", "ЮKassa"],
   "currenciesAccepted": "RUB"
 }
@@ -2641,7 +2649,10 @@
       "priceRange": "2000-5000 RUB",
       "address": {"@type": "PostalAddress", "addressCountry": "RU", "addressLocality": "Москва"},
       "areaServed": {"@type": "Country", "name": "Россия"},
-      "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "18:00"},
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "15:00"}
+      ],
       "serviceType": ["Юридические консультации","Семейное право","Алименты","Разводы"]
     }
     </script>
@@ -2857,7 +2868,7 @@
                 <p class="about-short">🌐 Москва и вся Россия · Алименты · Развод · Раздел имущества · Работаю онлайн</p>
                 
                 <div class="about-details">
-                    <p>Я работаю только онлайн, это экономит ваше время и деньги. Услуги оказываю официально, по договору. Я юрист, не адвокат. Консультирую, составляю и проверяю документы, помогаю подготовиться к суду. Личные встречи и выезд к клиенту не предусмотрены.</p>
+                    <p>Я работаю в основном онлайн, это экономит ваше время и деньги. Услуги оказываю официально, по договору. Я юрист, не адвокат. Консультирую, составляю и проверяю документы, помогаю подготовиться к суду. По необходимости и предварительной договорённости возможны личная встреча и выезд к клиенту.</p>
                     <div class="about-badges">
                         <span class="about-badge" onclick="openModal(8)" style="cursor:pointer; transition:all 0.3s ease;">🌐 Вся Россия</span>
                         <span class="about-badge" onclick="window.open('offer.html', '_self')" style="cursor:pointer; transition:all 0.3s ease;" role="link" tabindex="0">📝 По договору</span>
@@ -3222,7 +3233,7 @@ function renderMapFeatures(container) {
     wrap.appendChild(cityList);
 
     const note = document.createElement('p');
-    note.textContent = '✅ Работаю только онлайн по всей России, без доплат за регион. Личные встречи и выезд не предусмотрены.';
+    note.textContent = '✅ Работаю онлайн по всей России, без доплат за регион. Личная встреча и выезд — по предварительной договорённости.';
     note.style.marginTop = '16px';
     note.style.color = 'rgba(220,195,170,0.8)';
     note.style.fontSize = '0.82em';
