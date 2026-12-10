@@ -316,5 +316,25 @@
         <span>© 2026 Серко Иван Иванович · ИНН 500918804320</span>
     </div>
     </div>
+
+    <!-- Цели Яндекс.Метрики для кнопок контактов (max/telegram/phone) -->
+    <script>
+    function trackContact(type) {
+        if (typeof ym !== 'undefined') {
+            ym(106860023, 'reachGoal', 'contact_click', { contact_type: type });
+            if (type === 'phone') ym(106860023, 'reachGoal', 'phone_click');
+            if (type === 'max') ym(106860023, 'reachGoal', 'max_click');
+            if (type === 'telegram') ym(106860023, 'reachGoal', 'telegram_click');
+        }
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.href || '';
+        if (h.indexOf('max.ru') !== -1) trackContact('max');
+        else if (h.indexOf('t.me') !== -1) trackContact('telegram');
+        else if (h.indexOf('tel:') === 0) trackContact('phone');
+    });
+    </script>
 </body>
 </html>
