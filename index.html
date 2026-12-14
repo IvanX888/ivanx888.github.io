@@ -3313,7 +3313,7 @@ function trackContact(type) {
                 ym(106860023, 'reachGoal', 'contact_click', { contact_type: type });
                 if (type === 'phone') ym(106860023, 'reachGoal', 'phone_click');
                 if (type === 'email') ym(106860023, 'reachGoal', 'email_click');
-                if (type === 'max') ym(106860023, 'reachGoal', 'max_click');
+                if (type === 'max' || type.startsWith('max_')) ym(106860023, 'reachGoal', 'max_click');
                 if (type === 'telegram') ym(106860023, 'reachGoal', 'telegram_click');
                 if (type === 'whatsapp') ym(106860023, 'reachGoal', 'whatsapp_click');
             }
