@@ -89,9 +89,10 @@
     },
     {
       "@type": "Review",
-      "author": {"@type": "Person", "name": "Сергей Владимирович С., Ростов"},
+      "author": {"@type": "Person", "name": "Сергей Савельев"},
+      "datePublished": "2026-12-14",
       "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
-      "reviewBody": "Благодарю Серко Ивана Ивановича за помощь в трудовом споре. Помог вернуть с бывшего работодателя задолженность по зарплате, 175 тысяч рублей.",
+      "reviewBody": "Хороший специалист, помог выиграть дело, большое спасибо!",
       "itemReviewed": {
         "@type": "LegalService",
         "name": "Трудовой спор — взыскание зарплаты",
@@ -1973,6 +1974,18 @@
             padding-left: 8px;
             border-left: 1px solid rgba(255, 215, 100, 0.15);
         }
+        .verified-case { border-left-color: rgba(255, 215, 100, 0.75); }
+        .verified-case .case-sum { font-size: 1em; line-height: 1.4; }
+        .case-proof {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 215, 100, 0.14);
+            font-size: 0.74em;
+            line-height: 1.55;
+            color: rgba(220, 195, 170, 0.72);
+        }
+        .case-proof a { color: rgba(255, 215, 100, 0.88); text-underline-offset: 3px; }
+        .case-proof a:hover { color: rgba(255, 215, 100, 1); }
 
         .docs-body {
             display: flex;
@@ -2927,11 +2940,15 @@
                     <div class="case-client">Виталий, Москва</div>
                     <div class="case-desc">«Спасибо большое Ивану Ивановичу за помощь с алиментами! Помог уменьшить сумму, у меня ещё дети в другом браке.»</div>
                 </div>
-                <div class="case-card">
-                    <div class="case-sum">175 000 ₽</div>
-                    <div class="case-theme">Вернул зарплату с бывшего работодателя</div>
-                    <div class="case-client">Сергей Владимирович С., Ростов</div>
-                    <div class="case-desc">«Благодарю Серко Ивана Ивановича за помощь в трудовом споре. Помог вернуть с бывшего работодателя задолженность по зарплате, 175 тысяч рублей.»</div>
+                <div class="case-card verified-case">
+                    <div class="case-sum">Решение оставлено без изменения</div>
+                    <div class="case-theme">Взыскание зарплаты · апелляция</div>
+                    <div class="case-client">Сергей Савельев · 14 декабря 2026</div>
+                    <div class="case-desc">«Хороший специалист, помог выиграть дело, большое спасибо!»</div>
+                    <div class="case-proof">
+                        19 октября 2026 года Ростовский областной суд оставил решение о взыскании задолженности по зарплате без изменения, а жалобу работодателя — без удовлетворения.<br>
+                        <a href="https://oblsud.ros.sudrf.ru/modules.php?name=sud_delo&amp;srv_num=1&amp;name_op=case&amp;case_id=72966827&amp;case_uid=2e6d24c6-3ac2-41b3-b9ad-8cfbf4aea08c&amp;result=1&amp;delo_id=5&amp;new=5" target="_blank" rel="noopener noreferrer">Определение № 33-12765/2026</a> · <a href="https://yandex.ru/maps/org/masterskaya_prava_serko/178069669290/reviews/" target="_blank" rel="noopener noreferrer">Отзыв на Яндекс Картах</a>
+                    </div>
                 </div>
                 <div class="case-card">
                     <div class="case-sum">Развод</div>
@@ -3559,7 +3576,7 @@ function trackContact(type) {
             },
             {
                 icon: '💼', title: 'Трудовые и потребительские споры', tag: 'Гражданское право',
-                desc: 'Не заплатили зарплату? Незаконно уволили? Некачественные услуги или товар? Вернём деньги + компенсацию. Работаю по всей России. Кейс: 175 000 ₽ задолженности по зарплате возвращено с бывшего работодателя.',
+                desc: 'Не заплатили зарплату? Незаконно уволили? Некачественные услуги или товар? Вернём деньги + компенсацию. Работаю по всей России. Кейс: решение о взыскании задолженности по зарплате оставлено апелляцией без изменения.',
                 urgency: '⏰ Сроки подачи исков ограничены. Не дайте работодателю или продавцу уйти от ответственности.',
                 features: ['Возврат зарплаты и компенсация', 'Незаконное увольнение', 'Возврат бракованного товара + штраф', 'Защита прав потребителей', 'Работаю онлайн по всей России'],
                 price: 'Онлайн 15 минут · 2 000 ₽',
