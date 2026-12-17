@@ -1,0 +1,9 @@
+{
+  "name": "serko-legal-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статический сайт Мастерской права Серко",
+  "scripts": {
+    "dev": "node dev-server.cjs"
+  }
+}

@@ -2861,6 +2861,7 @@
                 <span class="modal-price-label">Стоимость</span>
                 <span class="modal-price-value" id="modalPrice">Три фиксированных тарифа</span>
             </div>
+            <a href="/trudovye-spory.html" class="modal-btn" id="modalMore" style="display:none;margin-bottom:10px;background:transparent;border:1px solid rgba(139,105,20,0.35);color:#8b6914;">Подробнее об услуге и деле из практики →</a>
             <a href="https://max.ru/u/f9LHodD0cOKLQaqrbDh7KzCMyA51SDd-Ot0J6I2Q-i4Cy4nlitDD6GeCYL0?utm_source=direct&utm_medium=cpc&utm_campaign=modal" class="modal-btn modal-btn-primary" id="modalBtn" target="_blank" onclick="trackContact('max')" rel="noopener noreferrer">💬 Написать в MAX</a>
             <a href="https://t.me/BYIvanko" class="modal-btn modal-btn-telegram" id="modalTelegram" style="margin-top:10px;" target="_blank" onclick="trackContact('telegram')" rel="noopener noreferrer">✈️ Написать в Telegram</a>
             <div style="margin-top:10px; text-align:center;">
@@ -2950,7 +2951,7 @@
                     <div class="case-theme">Решение подтверждено апелляцией</div>
                     <div class="case-client">Сергей Савельев · Яндекс Карты</div>
                     <div class="case-desc">«Хороший специалист, помог выиграть дело, большое спасибо!»</div>
-                    <div class="case-proof">Дело № 33-12765/2026 · 19 октября 2026</div>
+                    <div class="case-proof">Дело № 33-12765/2026 · 19 октября 2026<br><a href="/trudovye-spory.html#case" style="color:#8b6914;font-weight:600;">Подробнее о деле и решении апелляции →</a></div>
                 </div>
                 <div class="case-card">
                     <div class="case-sum">Развод</div>
@@ -3582,6 +3583,8 @@ function trackContact(type) {
                 urgency: '⏰ Сроки подачи исков ограничены. Не дайте работодателю или продавцу уйти от ответственности.',
                 features: ['Возврат зарплаты и компенсация', 'Незаконное увольнение', 'Возврат бракованного товара + штраф', 'Защита прав потребителей', 'Работаю онлайн по всей России'],
                 price: 'Онлайн 15 минут · 2 000 ₽',
+                moreLink: '/trudovye-spory.html',
+                moreText: 'Подробнее о трудовых спорах и деле из практики →',
                 btn: '💬 Написать в MAX',
                 btnLink: 'https://max.ru/u/f9LHodD0cOKLQaqrbDh7KzCMyA51SDd-Ot0J6I2Q-i4Cy4nlitDD6GeCYL0?utm_source=direct&utm_medium=cpc&utm_campaign=trud',
                 trackType: 'max_labor',
@@ -3630,6 +3633,7 @@ function trackContact(type) {
         const modalUrgency = document.getElementById('modalUrgency');
         const modalFeatures = document.getElementById('modalFeatures');
         const modalPrice = document.getElementById('modalPrice');
+        const modalMore = document.getElementById('modalMore');
         const modalBtn = document.getElementById('modalBtn');
 
         function openModal(index) {
@@ -3671,6 +3675,13 @@ function trackContact(type) {
             modalBtn.onclick = function(e) {
                 trackContact(data.trackType);
             };
+            if (data.moreLink) {
+                modalMore.href = data.moreLink;
+                modalMore.textContent = data.moreText || 'Подробнее об услуге →';
+                modalMore.style.display = 'block';
+            } else {
+                modalMore.style.display = 'none';
+            }
 
             if (data.urgency) {
                 modalUrgency.style.display = 'block';
