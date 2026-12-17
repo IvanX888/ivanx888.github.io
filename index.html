@@ -2746,13 +2746,13 @@
                     <div class="card-arrow">↗ Заказать документ</div>
                 </div>
 
-                <div class="float-card" data-modal="6" style="--tilt:-4deg;" id="labor-consumer" role="button" tabindex="0" aria-label="Открыть подробности">
-                    <h4>💼 Трудовые и потребительские споры</h4>
-                    <p>Не заплатили зарплату? Незаконно уволили? Товар бракованный? Вернём деньги + компенсацию. Работаю по всей России.</p>
+                <a href="/trudovye-spory.html" class="float-card" style="--tilt:-4deg;text-decoration:none;display:block;" id="labor-consumer" aria-label="Перейти на страницу юриста по трудовым спорам">
+                    <h4>💼 Трудовые споры</h4>
+                    <p>Не заплатили зарплату или расчёт? Незаконно уволили? Помогу с требованиями, доказательствами и компенсациями. Работаю по всей России.</p>
                     <div class="price">Онлайн 15 минут · 2 000 ₽</div>
-                    <span class="tag">Гражданское право</span>
-                    <div class="card-arrow">↗ Обсудить ситуацию</div>
-                </div>
+                    <span class="tag">Трудовое право</span>
+                    <div class="card-arrow">↗ Перейти на страницу</div>
+                </a>
 
                 <a href="faq.html" class="float-card" id="full-faq" style="--tilt:-2deg;text-decoration:none;display:block;" rel="noopener noreferrer">
                     <h4>📖 Полный FAQ</h4>
@@ -2823,12 +2823,12 @@
                     <div class="mobile-price">Документ 4 000 ₽ · с консультацией 5 000 ₽</div>
                     <span class="mobile-tag">Документ</span>
                 </div>
-                <div class="mobile-card" data-modal="6">
-                    <h4>💼 Трудовые и потребительские споры</h4>
-                    <p>Зарплата, увольнение, возврат товара, штрафы</p>
+                <a href="/trudovye-spory.html" class="mobile-card" style="text-decoration:none;display:block;">
+                    <h4>💼 Трудовые споры</h4>
+                    <p>Зарплата, расчёт при увольнении, компенсации</p>
                     <div class="mobile-price">Онлайн 15 минут · 2 000 ₽</div>
-                    <span class="mobile-tag">Гражданское право</span>
-                </div>
+                    <span class="mobile-tag">Трудовое право</span>
+                </a>
                 <a href="faq.html" class="mobile-card" style="text-decoration:none;display:block;" rel="noopener noreferrer">
                     <h4>📖 Полный FAQ</h4>
                     <p>40+ развёрнутых ответов, калькулятор алиментов, таблица регионов</p>
@@ -3744,6 +3744,7 @@ function trackContact(type) {
             });
             // Keyboard accessibility for carousel cards
             card.addEventListener('keydown', function(e) {
+                if (card.tagName === 'A') return;
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     const index = parseInt(card.dataset.modal);
